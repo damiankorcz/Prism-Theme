@@ -388,13 +388,6 @@ img.community-theme-lightbox {
 	border: 1px solid var(--window-border-color);
 	box-shadow: unset;
 
-	.modal & {
-		&::after {
-			height: calc(var(--toggle-thumb-height) - var(--size-4-1));
-			width: calc(var(--toggle-thumb-width) - var(--size-4-1));
-		}
-	}
-
 	&:hover {
 		border-color: var(--interactive-accent-tint);
 	}
@@ -411,6 +404,36 @@ img.community-theme-lightbox {
 		&::after {
 			border-color: var(--interactive-accent-tint);
 			// transform: translate3d(calc(var(--toggle-width) - var(--toggle-thumb-width) - var(--toggle-border-width) - 4px), 0, 0);
+		}
+	}
+
+	// Obsidian 1.16 moves the thumb with `translate`, which adds up with `transform`
+	&::after {
+		translate: none;
+	}
+
+	&.is-enabled::after {
+		translate: none;
+	}
+
+	&:not(.mod-small) {
+		position: relative;
+		box-sizing: border-box;
+		flex-shrink: 0;
+		width: var(--toggle-width);
+		padding: 0;
+
+		&::after {
+			position: absolute;
+			top: calc(50% - var(--toggle-thumb-height) / 2);
+			left: 2px;
+			box-sizing: border-box;
+			margin: 0;
+			transform: translateX(0);
+		}
+
+		&.is-enabled::after {
+			transform: translateX(calc(var(--toggle-width) - var(--toggle-thumb-width) - 6px));
 		}
 	}
 

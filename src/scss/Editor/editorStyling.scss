@@ -101,6 +101,30 @@ hr {
 	color: var(--code-normal);
 }
 
+// Boxed inline code (Obsidian 1.16)
+.markdown-rendered :not(pre) > code {
+	padding: 1px 5px;
+	border: 1px solid var(--window-border-color);
+	border-radius: var(--radius-s);
+
+	&::before,
+	&::after {
+		content: none;
+	}
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line {
+	span.cm-formatting-code.cm-inline-code {
+		display: none;
+	}
+
+	span.cm-inline-code:not(.cm-formatting) {
+		padding: 1px 5px;
+		border: 1px solid var(--window-border-color);
+		border-radius: var(--radius-s);
+	}
+}
+
 // Borders for Codeblocks
 :is(.HyperMD-codeblock.HyperMD-codeblock-begin, .cm-s-obsidian div.HyperMD-codeblock-begin-bg) {
 	border-top: 1px solid var(--window-border-color);
