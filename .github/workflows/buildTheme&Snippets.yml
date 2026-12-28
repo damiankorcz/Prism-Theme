@@ -2,57 +2,67 @@ name: Build Prism Theme and Snippets
 
 on:
   push:
-    branches: [ "development" ]
+    branches:
+      - development
   pull_request:
-    branches: [ "development" ]
+    branches:
+      - development
+  workflow_dispatch:
+
+# Required for the generated-CSS auto-commit on pushes to development.
+# Pull-request runs do not execute the commit step.
+permissions:
+  contents: write
 
 jobs:
   build:
-
+    name: Build and validate (Node.js ${{ matrix.node }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Test the declared minimum and a current supported Node.js release.
+        node: [22, 24]
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v3
+      - name: Check out repository
+        uses: actions/checkout@v7
 
-    - name: Install Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 20
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@${{ matrix.node }}
+          install: false
+          cache: true
 
-    - name: Install pnpm
-      uses: pnpm/action-setup@v2
-      with:
-        version: 8
-        run_install: false
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
 
-    - name: Get pnpm store directory
-      shell: bash
-      run: |
-        echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+      - name: Build and lint theme and snippets
+        run: pnpm run check
 
-    - name: Setup pnpm cache
-      uses: actions/cache@v3
-      with:
-        path: ${{ env.STORE_PATH }}
-        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-        restore-keys: |
-          ${{ runner.os }}-pnpm-store-
+      - name: Verify generated CSS is committed (pull requests)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          generated_files=(
+            "theme.css"
+            "src/snippets/Prism Mark Highlight System.css"
+            "src/snippets/Prism Callouts.css"
+          )
 
-    - name: Install dependencies
-      run: pnpm install
+          if ! git diff --quiet -- "${generated_files[@]}"; then
+            echo "Generated CSS is out of date. Run 'pnpm run build' locally and commit the generated files."
+            git --no-pager diff --stat -- "${generated_files[@]}"
+            exit 1
+          fi
 
-    - name: Run Theme Build script
-      run: pnpm run buildTheme --if-present
+      - name: Check patch whitespace
+        run: git diff --check
 
-    - name: Run Mark Highlight System Snippet Build script
-      run: pnpm run buildSnipMHS --if-present
-    
-    - name: Run Callout Snippet Build script
-      run: pnpm run buildSnipC --if-present
-
-    - name: Pushing the Built Files
-      uses: stefanzweifel/git-auto-commit-action@v4
-      with:
-          commit_message: Automated Build of Theme and Snippet files
+      - name: Commit generated CSS to development
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/development' && matrix.node == 22
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          commit_message: "chore: regenerate theme and snippets [skip ci]"
           branch: development
