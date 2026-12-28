@@ -101,9 +101,9 @@ body.is-mobile {
 		--menu-padding: var(--size-4-2) var(--size-4-2);
 
 		.menu-scroll {
-			border-top: var(--window-border);
-			background-color: unset;
 			padding-bottom: var(--size-4-2) !important;
+			background-color: unset;
+			border-top: var(--window-border);
 		}
 
 		.menu-grabber {
@@ -173,17 +173,17 @@ body.is-mobile {
 
 		.prompt {
 			--prompt-bottom: var(--size-4-2);
+			right: unset;
+			left: unset;
+			width: calc(97% - var(--safe-area-inset-left) - var(--safe-area-inset-right));
+			height: calc(100vh - var(--safe-area-inset-bottom) - var(--prompt-top) - var(--size-4-2));
+			max-height: unset;
+			padding-bottom: unset;
 
 			margin-right: var(--size-4-4);
-			margin-left: var(--size-4-4);
 			margin-bottom: calc(var(--safe-area-inset-bottom) + var(--prompt-top) + var(--size-4-2));
+			margin-left: var(--size-4-4);
 			border-radius: var(--radius-m);
-			width: calc(97% - var(--safe-area-inset-left) - var(--safe-area-inset-right));
-			left: unset;
-			right: unset;
-			padding-bottom: unset;
-			max-height: unset;
-			height: calc(100vh - var(--safe-area-inset-bottom) - var(--prompt-top) - var(--size-4-2));
 		}
 
 		.community-modal-controls {
@@ -248,10 +248,10 @@ body.is-mobile {
 		}
 
 		.workspace-drawer-tab-options {
+			margin: unset;
+			background: unset;
 			border-top: var(--window-border);
 			border-bottom: var(--window-border);
-			background: unset;
-			margin: unset;
 			border-radius: unset;
 		}
 
@@ -267,18 +267,10 @@ body.is-mobile {
 			padding: unset;
 		}
 
-		.modal-close-button,
-		.modal-setting-back-button,
-		.mod-settings,
-		.mod-pin {
-			border: unset;
-			background: unset;
-		}
-
 		.modal.mod-settings .modal-close-button,
 		.modal .modal-close-button {
-			top: calc(var(--safe-area-inset-top) - 3px);
 			inset-inline-end: var(--size-4-3);
+			top: calc(var(--safe-area-inset-top) - 3px);
 		}
 
 		.modal.mod-sidebar-layout .modal-content .vertical-tab-header {
@@ -291,6 +283,17 @@ body.is-mobile {
 
 		.view-header .view-actions {
 			border-radius: var(--radius-m);
+		}
+	}
+
+	&.is-floating-nav .mod-raised {
+		&.modal-close-button,
+		&.modal-setting-back-button,
+		&.mod-settings,
+		&.mod-pin {
+			background: unset;
+			border: unset;
+			backdrop-filter: unset;
 		}
 	}
 
@@ -309,16 +312,16 @@ body.is-mobile {
 
 		.workspace-tab-header.mobile-tap .workspace-tab-header-inner {
 			--icon-color: var(--highlight-text-normal);
-			background-color: var(--interactive-accent-base);
 			color: var(--highlight-text-normal);
+			background-color: var(--interactive-accent-base);
 		}
 	}
 
 	.workspace-drawer-tab-options-list {
-		box-shadow: unset;
-		border-radius: unset;
-		border-top: var(--window-border);
 		overflow-y: unset;
+		border-top: var(--window-border);
+		border-radius: unset;
+		box-shadow: unset;
 	}
 
 	&.theme-light .workspace-drawer-tab-options-list {
@@ -366,24 +369,24 @@ body.is-mobile {
 
 	// Workspace Adjustments
 	.workspace-drawer {
-		background-color: var(--background-secondary);
-		border-radius: unset;
 		padding-top: unset;
 		margin-top: var(--safe-area-inset-top);
+		margin-bottom: var(--safe-area-inset-bottom);
+		background-color: var(--background-secondary);
 		border-top: var(--window-border);
 		border-bottom: var(--window-border);
-		margin-bottom: var(--safe-area-inset-bottom);
+		border-radius: unset;
 
 		&.mod-left {
 			border-right: var(--window-border);
-			border-bottom-right-radius: var(--radius-m);
 			border-top-right-radius: var(--radius-m);
+			border-bottom-right-radius: var(--radius-m);
 		}
 
 		&.mod-right {
 			border-left: var(--window-border);
-			border-bottom-left-radius: var(--radius-m);
 			border-top-left-radius: var(--radius-m);
+			border-bottom-left-radius: var(--radius-m);
 		}
 
 		&.is-pinned {
@@ -395,8 +398,8 @@ body.is-mobile {
 		}
 		.workspace-drawer-actions,
 		.nav-buttons-container {
-			overflow: visible;
 			flex-wrap: wrap;
+			overflow: visible;
 		}
 
 		&.is-pinned .workspace-drawer-header {
@@ -414,13 +417,13 @@ body.is-mobile {
 	}
 
 	.workspace-drawer .nav-buttons-container {
-		left: unset;
 		right: unset;
+		left: unset;
 	}
 
 	.workspace-drawer .nav-buttons-container .nav-action-button {
-		height: var(--touch-size-s);
 		width: var(--touch-size-s);
+		height: var(--touch-size-s);
 
 		&:not(.is-active) {
 			background-color: unset;
@@ -433,18 +436,18 @@ body.is-mobile {
 	}
 
 	.workspace-drawer-header {
-		padding: var(--size-4-2) var(--size-4-4);
-		background-color: var(--background-secondary);
 		align-items: center;
+		padding: var(--size-4-2) var(--size-4-4);
 		margin-bottom: unset;
+		background-color: var(--background-secondary);
 	}
 
 	.workspace-drawer-active-tab-header {
 		padding: var(--size-4-3) var(--size-4-5);
 		margin: unset;
-		border-radius: unset;
 		background-color: unset;
 		border-bottom: var(--window-border);
+		border-radius: unset;
 	}
 
 	.workspace-drawer-active-tab-container {
@@ -467,11 +470,11 @@ body.is-mobile {
 
 	.suggestion-container,
 	.menu {
-		border: var(--window-border);
-		border-radius: var(--radius-m);
+		bottom: calc(var(--safe-area-inset-bottom) + var(--size-4-2));
 		padding: unset;
 		margin: 0 var(--size-4-2);
-		bottom: calc(var(--safe-area-inset-bottom) + var(--size-4-2));
+		border: var(--window-border);
+		border-radius: var(--radius-m);
 
 		.theme-light & {
 			background-color: var(--background-primary);
@@ -547,10 +550,10 @@ body.is-mobile {
 	}
 
 	.metadata-content {
-		transform: unset;
 		width: unset;
 		background-color: unset;
 		border-radius: unset;
+		transform: unset;
 	}
 
 	.tree-item-self {
@@ -561,10 +564,14 @@ body.is-mobile {
 	.view-header-left {
 		padding: unset;
 		background: var(--background-secondary);
+		border: 1px solid var(--window-border-color);
 		border-bottom: var(--window-border);
+		border-radius: var(--radius-m);
 		box-shadow: unset;
 		backdrop-filter: unset;
-		border-radius: var(--radius-m);
+	}
+
+	&.is-floating-nav .mod-raised {
 		border: 1px solid var(--window-border-color);
 	}
 
@@ -582,6 +589,14 @@ body.is-mobile {
 			color-mix(in srgb, var(--background-secondary-alt) 90%, transparent) 40%,
 			transparent 100%
 		);
+	}
+
+	.workspace-drawer-inner {
+		padding-bottom: unset;
+	}
+
+	&.is-floating-nav.is-phone .workspace-drawer .workspace-leaf-content .nav-header ~ div:last-child {
+		padding-top: unset;
 	}
 }
 
@@ -612,9 +627,9 @@ body.is-mobile {
 
 .mobile-navbar {
 	background: var(--background-secondary-blur);
+	border-top: var(--window-border);
 	-webkit-backdrop-filter: blur(var(--blur-intensity));
 	backdrop-filter: blur(var(--blur-intensity));
-	border-top: var(--window-border);
 }
 
 .mobile-navbar-actions {

@@ -54,8 +54,12 @@
 			padding: 5px;
 			content: "";
 			background: transparent;
-			-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-			mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+			-webkit-mask:
+				linear-gradient(#ffffff 0 0) content-box,
+				linear-gradient(#ffffff 0 0);
+			mask:
+				linear-gradient(#ffffff 0 0) content-box,
+				linear-gradient(#ffffff 0 0);
 			-webkit-mask-composite: xor;
 			mask-composite: exclude;
 		}
@@ -123,8 +127,8 @@
 .pt-pdf-dark-theme.theme-dark {
 	.pdfViewer .canvasWrapper,
 	.pdf-sidebar-container img.thumbnailImage {
-		filter: invert(1) hue-rotate(180deg) saturate(100%);
 		mix-blend-mode: screen;
+		filter: invert(1) hue-rotate(180deg) saturate(100%);
 	}
 }
 

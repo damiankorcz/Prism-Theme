@@ -21,9 +21,9 @@
 		margin-bottom: -1px;
 		content: "";
 		background: var(--background-secondary-blur);
+		border-bottom: var(--window-border);
 		-webkit-backdrop-filter: blur(var(--blur-intensity));
 		backdrop-filter: blur(var(--blur-intensity));
-		border-bottom: var(--window-border);
 	}
 }
 
@@ -32,11 +32,11 @@
 }
 
 .is-phone .modal-header {
+	align-items: center;
 	padding-top: var(--safe-area-inset-top);
 	padding-bottom: var(--size-4-2);
 	background-color: var(--background-secondary);
 	border-bottom: var(--window-border);
-	align-items: center;
 
 	&::after {
 		display: none;
@@ -44,15 +44,15 @@
 }
 
 .is-phone .modal-container.mod-confirmation .modal {
-	border: var(--window-border);
-	border-radius: var(--radius-m);
+	bottom: calc(var(--safe-area-inset-bottom) + var(--size-4-2));
 	padding: unset;
 	margin: 0 var(--size-4-2);
-	bottom: calc(var(--safe-area-inset-bottom) + var(--size-4-2));
+	border: var(--window-border);
+	border-radius: var(--radius-m);
 
 	.modal-header {
-		padding-top: var(--size-4-2);
 		height: unset;
+		padding-top: var(--size-4-2);
 	}
 
 	.modal-button-container {
@@ -63,8 +63,8 @@
 .is-phone .modal.mod-lg,
 .is-phone .modal.mod-sidebar-layout {
 	--modal-radius: unset;
-	margin-top: unset;
 	max-height: unset;
+	margin-top: unset;
 }
 
 .is-phone .modal.mod-settings .modal-title::after,
@@ -117,9 +117,9 @@
 	height: 42px;
 	content: "";
 	background: var(--background-secondary-blur);
+	border-bottom: var(--window-border);
 	-webkit-backdrop-filter: blur(var(--blur-intensity));
 	backdrop-filter: blur(var(--blur-intensity));
-	border-bottom: var(--window-border);
 }
 
 .vertical-tab-header-group {
@@ -159,8 +159,8 @@
 }
 
 .setting-group .setting-item {
-	border-top: unset;
 	padding: var(--size-4-3) 0;
+	border-top: unset;
 }
 
 .setting-group + .setting-group {
@@ -217,9 +217,9 @@ body:not(.is-phone) .vertical-tab-header-group-items {
 }
 
 img.community-theme-lightbox {
-	object-fit: contain;
 	max-width: 100%;
 	max-height: 100%;
+	object-fit: contain;
 }
 
 .modal.mod-community-theme {
@@ -317,8 +317,8 @@ img.community-theme-lightbox {
 }
 
 .community-modal-controls {
-	background-color: var(--background-secondary);
 	padding: var(--size-4-3) 0 0 0;
+	background-color: var(--background-secondary);
 
 	.setting-item:first-child {
 		body:not(.is-phone) & {
@@ -342,9 +342,9 @@ img.community-theme-lightbox {
 	border-top: unset;
 
 	&.setting-item-heading {
+		padding-bottom: var(--size-4-1);
 		margin-bottom: var(--size-4-1);
 		border-bottom: 1px solid var(--window-border-color);
-		padding-bottom: var(--size-4-1);
 	}
 
 	+ div > .setting-item-heading,
@@ -390,8 +390,8 @@ img.community-theme-lightbox {
 
 	.modal & {
 		&::after {
-			height: calc(var(--toggle-thumb-height) - var(--size-4-1));
 			width: calc(var(--toggle-thumb-width) - var(--size-4-1));
+			height: calc(var(--toggle-thumb-height) - var(--size-4-1));
 		}
 	}
 

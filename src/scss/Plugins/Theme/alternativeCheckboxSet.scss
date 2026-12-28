@@ -443,8 +443,8 @@ body.enable-alternative-checkboxes {
 	/* Swapping margin for padding to allow background color to apply in Reading view the same
     as in Live Preview */
 	.task-list-item.is-checked {
-		margin-inline-start: unset;
 		padding-inline-start: 3ch;
+		margin-inline-start: unset;
 	}
 
 	.markdown-reading-view li {
@@ -458,9 +458,9 @@ body.enable-alternative-checkboxes {
 	li:not([data-task="x"], [data-task="X"], [data-task=" "]) > p > input[type="checkbox"] {
 		&:checked {
 			--checkbox-marker-color: transparent;
+			background: var(--icon-background);
 			border: var(--icon-border);
 			border-radius: var(--icon-border-radius);
-			background: var(--icon-background);
 
 			&:hover {
 				background: var(--icon-background-hover);
@@ -468,23 +468,6 @@ body.enable-alternative-checkboxes {
 		}
 
 		&:checked::after {
-			background-color: var(--icon-mask-color);
-			-webkit-mask-image: var(--icon-mask-image);
-			-webkit-mask-size: contain;
-			-webkit-mask-position: center;
-			color: var(--icon-content-color);
-
-			background-image: var(--icon-image);
-			background-repeat: no-repeat;
-			background-position: center;
-
-			content: var(--icon-content);
-
-			text-align: center;
-			font-weight: var(--icon-content-weight);
-			font-family: var(--icon-content-font);
-			font-size: 1rem;
-
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -494,6 +477,22 @@ body.enable-alternative-checkboxes {
 			width: fill-available; /* Fallback for Safari */
 			height: -webkit-fill-available;
 			height: fill-available; /* Fallback for Safari */
+			font-family: var(--icon-content-font);
+			font-size: 1rem;
+			font-weight: var(--icon-content-weight);
+			color: var(--icon-content-color);
+
+			text-align: center;
+
+			content: var(--icon-content);
+			background-color: var(--icon-mask-color);
+
+			background-image: var(--icon-image);
+			background-repeat: no-repeat;
+			background-position: center;
+			-webkit-mask-image: var(--icon-mask-image);
+			-webkit-mask-position: center;
+			-webkit-mask-size: contain;
 		}
 	}
 }

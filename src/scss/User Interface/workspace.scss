@@ -70,8 +70,8 @@ body:not(.css-settings-manager) .workspace-split.mod-left-split::before {
 }
 
 .workspace-tabs .view-header {
-	border-bottom: var(--window-border);
 	margin: unset;
+	border-bottom: var(--window-border);
 
 	.is-phone & {
 		margin: var(--safe-area-inset-top) auto 0;
@@ -103,11 +103,11 @@ body:not(.css-settings-manager) .workspace-split.mod-left-split::before {
 
 // [UI] Workspace Ribbon
 :is(
-		.workspace-ribbon.mod-left,
-		.workspace-split.mod-left-split,
-		.workspace-split.mod-right-split,
-		.workspace-split.mod-vertical.mod-root
-	) {
+	.workspace-ribbon.mod-left,
+	.workspace-split.mod-left-split,
+	.workspace-split.mod-right-split,
+	.workspace-split.mod-vertical.mod-root
+) {
 	.sidebar-toggle-button {
 		width: fit-content;
 		height: calc(var(--header-height) - 9px);
