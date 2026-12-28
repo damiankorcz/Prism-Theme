@@ -1,105 +1,166 @@
 {
-	"folders": [
-		{
-			"path": "./"
-		}
-	],
-	"settings": {
-		"[Log]": {
-			"editor.fontSize": 14
-		},
-		"files.exclude": {
-			".git": true,
-			".github": true,
-			".vscode": true,
-			"node_modules": true
-		},
-		"search.exclude": {
-			".git": true
-		},
-		"editor.wordWrap": "on",
-		"files.autoSaveDelay": 500,
-		"task.allowAutomaticTasks": "on",
-		"files.associations": {
-			"styleSettingsConfig.scss": "yaml",
-			"MHS_styleSettings.scss": "yaml"
-		}
-	},
-	"tasks": {
-		"version": "2.0.0",
-		"tasks": [
-			{
-				"label": "Prism - Dev Theme",
-				"type": "shell",
-				"windows": {
-					"command": "pnpm run devTheme:windows",
-				},
-				"linux": {
-					"command": "pnpm run devTheme:linux",
-				},
-				"group": {
-					"kind": "build",
-					"isDefault": true
-				},
-				"runOptions": {
-					"runOn": "folderOpen"
-				}
-			},
-			{
-				"label": "Prism - Build Theme",
-				"type": "shell",
-				"command": "pnpm run buildTheme",
-				"group": {
-					"kind": "build",
-					"isDefault": true
-				}
-			},
-			{
-				"label": "Prism - Dev MHS Snippet",
-				"type": "shell",
-				"windows": {
-					"command": "pnpm run devSnipMHS:windows",
-				},
-				"linux": {
-					"command": "pnpm run devSnipMHS:linux",
-				},
-				"group": {
-					"kind": "build",
-					"isDefault": true
-				}
-			},
-			{
-				"label": "Prism - Build MHS Snippet",
-				"type": "shell",
-				"command": "pnpm run buildSnipMHS",
-				"group": {
-					"kind": "build",
-					"isDefault": true
-				}
-			},
-			{
-				"label": "Prism - Dev C Snippet",
-				"type": "shell",
-				"windows": {
-					"command": "pnpm run devSnipC:windows",
-				},
-				"linux": {
-					"command": "pnpm run devSnipC:linux",
-				},
-				"group": {
-					"kind": "build",
-					"isDefault": true
-				}
-			},
-			{
-				"label": "Prism - Build C Snippet",
-				"type": "shell",
-				"command": "pnpm run buildSnipC",
-				"group": {
-					"kind": "build",
-					"isDefault": true
-				}
-			}
-		]
-	}
+  "folders": [
+    {
+      "path": "./"
+    }
+  ],
+  "settings": {
+    "[Log]": {
+      "editor.fontSize": 14
+    },
+    "files.exclude": {
+      ".git": true,
+      ".github": true,
+      ".vscode": true,
+      "node_modules": true
+    },
+    "search.exclude": {
+      ".git": true
+    },
+    "editor.wordWrap": "on",
+    "files.autoSaveDelay": 500,
+    "files.associations": {
+      "styleSettingsConfig.scss": "yaml",
+      "MHS_styleSettings.scss": "yaml"
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Prism - Build All",
+        "type": "shell",
+        "command": "pnpm run build",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Prism - Build Theme",
+        "type": "shell",
+        "command": "pnpm run build:theme",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "Prism - Build Snippets",
+        "type": "shell",
+        "command": "pnpm run build:snippets",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "Prism - Build MHS Snippet",
+        "type": "shell",
+        "command": "pnpm run build:snippet:mhs",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "Prism - Build Callouts Snippet",
+        "type": "shell",
+        "command": "pnpm run build:snippet:callouts",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "build",
+        "problemMatcher": []
+      },
+      {
+        "label": "Prism - Dev Theme",
+        "type": "shell",
+        "command": "pnpm run dev:theme",
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": {
+            "OBSIDIAN_VAULT": "${input:obsidianVault}"
+          }
+        },
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "dedicated",
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Prism - Dev MHS Snippet",
+        "type": "shell",
+        "command": "pnpm run dev:snippet:mhs",
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": {
+            "OBSIDIAN_VAULT": "${input:obsidianVault}"
+          }
+        },
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "dedicated",
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Prism - Dev Callouts Snippet",
+        "type": "shell",
+        "command": "pnpm run dev:snippet:callouts",
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": {
+            "OBSIDIAN_VAULT": "${input:obsidianVault}"
+          }
+        },
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "dedicated",
+          "showReuseMessage": false
+        }
+      },
+      {
+        "label": "Prism - Lint",
+        "type": "shell",
+        "command": "pnpm run lint",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Prism - Check",
+        "type": "shell",
+        "command": "pnpm run check",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": "test",
+        "problemMatcher": []
+      }
+    ],
+    "inputs": [
+      {
+        "id": "obsidianVault",
+        "type": "promptString",
+        "description": "Absolute path to the Obsidian vault used for live development",
+        "password": false
+      }
+    ]
+  }
 }

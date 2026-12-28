@@ -1,28 +1,38 @@
 {
   "name": "obsidian-prism",
   "version": "3.8.0",
+  "private": true,
   "description": "A Highly-Customisable & Elegant Light/Dark Theme for Obsidian.md",
   "author": "Damian Korcz",
   "license": "MIT",
-  "homepage": "https://github.com/damiankorcz/Obsidian-Prism",
+  "homepage": "https://github.com/damiankorcz/Prism-Theme",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "devTheme:windows": "sass --watch --no-charset --no-source-map --color \"src/scss/index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/themes/PrismDev.css\"",
-    "devSnipMHS:windows": "sass --watch --no-charset --no-source-map --color \"src/snippets/Prism Mark Highlight System/MHS_index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/snippets/Prism Mark Highlight System.css\"",
-    "devSnipC:windows": "sass --watch --no-charset --no-source-map --color \"src/snippets/Prism Callouts/C_index.scss\" \"D:/Syncthing/Obsidian/Theme Test/.obsidian/snippets/Prism Callouts.css\"",
-    "devTheme:linux": "sass --watch --no-charset --no-source-map --color \"src/scss/index.scss\" \"/home/damian/Syncthing/Obsidian/Theme Test/.obsidian/themes/PrismDev.css\"",
-    "devSnipMHS:linux": "sass --watch --no-charset --no-source-map --color \"src/snippets/Prism Mark Highlight System/MHS_index.scss\" \"/home/damian/Syncthing/Obsidian/Theme Test/.obsidian/snippets/Prism Mark Highlight System.css\"",
-    "devSnipC:linux": "sass --watch --no-charset --no-source-map --color \"src/snippets/Prism Callouts/C_index.scss\" \"/home/damian/Syncthing/Obsidian/Theme Test/.obsidian/snippets/Prism Callouts.css\"",
-    "buildTheme": "node ./build/buildTheme.config.mjs",
-    "buildSnipMHS": "node ./build/buildSnipMHS.config.mjs",
-    "buildSnipC": "node ./build/buildSnipC.config.mjs"
+    "build": "node ./build/build.mjs",
+    "build:theme": "node ./build/build.mjs theme",
+    "build:snippets": "node ./build/build.mjs mhs callouts",
+    "build:snippet:mhs": "node ./build/build.mjs mhs",
+    "build:snippet:callouts": "node ./build/build.mjs callouts",
+
+    "dev:theme": "node ./build/watch.mjs theme",
+    "dev:snippet:mhs": "node ./build/watch.mjs mhs",
+    "dev:snippet:callouts": "node ./build/watch.mjs callouts",
+
+    "lint:scss": "stylelint \"src/**/*.scss\" --config .stylelintrc.scss.json",
+    "lint:css": "stylelint \"theme.css\" \"src/snippets/**/*.css\" --config .stylelintrc.json",
+    "lint": "pnpm run lint:scss && pnpm run lint:css",
+    "check": "pnpm run build && pnpm run lint"
   },
   "devDependencies": {
-    "cross-env": "^7.0.3",
-    "sass": "^1.97.1",
-    "stylelint": "^15.11.0",
-    "stylelint-config-recess-order": "^4.6.0",
-    "stylelint-config-recommended": "^11.0.0",
-    "stylelint-declaration-block-no-ignored-properties": "^2.8.0",
-    "stylelint-no-unsupported-browser-features": "^6.1.0"
+    "sass": "^2.3.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-obsidianmd": "^0.1.0",
+    "stylelint-config-recess-order": "^7.10.2",
+    "stylelint-config-recommended-scss": "^17.0.1",
+    "stylelint-order": "^7.0.1"
   }
 }
