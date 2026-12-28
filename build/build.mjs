@@ -43,7 +43,6 @@ export async function buildTarget(name, outputPathOverride) {
     ? resolve(outputPathOverride)
     : resolve(projectRoot, target.output);
 
-  // Compile synchronously so Sass diagnostics are reported before the output is written.
   const result = sass.compile(inputPath, {
     charset: false,
     sourceMap: false,

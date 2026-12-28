@@ -44,7 +44,6 @@ async function rebuild() {
   try {
     await buildTarget(targetName, outputPath);
   } catch (error) {
-    // Keep the watcher alive so the next save can recover from a Sass error.
     console.error(`\n${target.label} build failed:`);
     console.error(error);
   } finally {
@@ -68,7 +67,6 @@ function scheduleRebuild(filename) {
   }, 120);
 }
 
-// Build once immediately, then rebuild whenever an SCSS source file changes.
 await rebuild();
 
 const watcher = watch(watchPath, { recursive: true }, (_eventType, filename) => {
